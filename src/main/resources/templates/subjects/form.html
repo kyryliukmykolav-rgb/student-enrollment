@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Предмет')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('subjects')}"></header>
+<main>
+    <h2 th:text="${subject.id == null} ? 'Новий предмет' : 'Редагування предмета'"></h2>
+    <form class="card" th:action="@{/subjects/save}" th:object="${subject}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Назва</label>
+        <input type="text" th:field="*{name}">
+        <div class="error" th:errors="*{name}"></div>
+
+        <label>Кредити ECTS</label>
+        <input type="number" th:field="*{credits}">
+        <div class="error" th:errors="*{credits}"></div>
+
+        <label>Викладач</label>
+        <select name="teacherId">
+            <option value="">— не призначено —</option>
+            <option th:each="t : ${teachers}" th:value="${t.id}" th:text="${t.fullName}"
+                    th:selected="${subject.teacher != null and subject.teacher.id == t.id}"></option>
+        </select>
+
+        <div class="buttons">
+            <button class="btn" type="submit">Зберегти</button>
+            <a class="btn grey" th:href="@{/subjects}">Скасувати</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

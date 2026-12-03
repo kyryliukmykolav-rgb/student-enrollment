@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Облік студентів</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header th:fragment="header(active)">
+    <h1>Облік студентів</h1>
+    <a th:href="@{/students}" th:classappend="${active == 'students'} ? 'active'">Студенти</a>
+    <a th:href="@{/subjects}" th:classappend="${active == 'subjects'} ? 'active'">Предмети</a>
+    <a th:href="@{/teachers}" th:classappend="${active == 'teachers'} ? 'active'">Викладачі</a>
+</header>
+</body>
+</html>

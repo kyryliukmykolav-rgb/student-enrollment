@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Викладачі')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('teachers')}"></header>
+<main>
+    <div class="top">
+        <h2>Викладачі</h2>
+        <a class="btn" th:href="@{/teachers/new}">+ Новий викладач</a>
+    </div>
+    <table>
+        <tr><th>ПІБ</th><th>Посада</th><th>Читає предмети</th><th></th></tr>
+        <tr th:each="t : ${teachers}">
+            <td th:text="${t.fullName}"></td>
+            <td th:text="${t.position}"></td>
+            <td>
+                <span class="tag" th:each="subj : ${t.subjects}" th:text="${subj.name}"></span>
+                <span class="muted" th:if="${t.subjects.isEmpty()}">немає</span>
+            </td>
+            <td class="actions">
+                <a class="btn small" th:href="@{/teachers/{id}/edit(id=${t.id})}">Редагувати</a>
+                <form th:action="@{/teachers/{id}/delete(id=${t.id})}" method="post">
+                    <button class="btn small red" onclick="return confirm('Видалити викладача?')">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

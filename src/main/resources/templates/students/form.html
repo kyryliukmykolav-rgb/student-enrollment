@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Студент')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('students')}"></header>
+<main>
+    <h2 th:text="${student.id == null} ? 'Новий студент' : 'Редагування студента'"></h2>
+    <form class="card" th:action="@{/students/save}" th:object="${student}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Прізвище</label>
+        <input type="text" th:field="*{lastName}">
+        <div class="error" th:errors="*{lastName}"></div>
+
+        <label>Ім'я</label>
+        <input type="text" th:field="*{firstName}">
+        <div class="error" th:errors="*{firstName}"></div>
+
+        <label>Група</label>
+        <input type="text" th:field="*{groupName}">
+        <div class="error" th:errors="*{groupName}"></div>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}">
+        <div class="error" th:errors="*{email}"></div>
+
+        <label>Зарахувати на предмети</label>
+        <div class="checks">
+            <label th:each="subj : ${allSubjects}">
+                <input type="checkbox" name="subjectIds" th:value="${subj.id}"
+                       th:checked="${student.subjects.contains(subj)}">
+                <span th:text="${subj.name}"></span>
+            </label>
+        </div>
+
+        <div class="buttons">
+            <button class="btn" type="submit">Зберегти</button>
+            <a class="btn grey" th:href="@{/students}">Скасувати</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

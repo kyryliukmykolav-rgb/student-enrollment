@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Предмети')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('subjects')}"></header>
+<main>
+    <div class="top">
+        <h2>Предмети</h2>
+        <a class="btn" th:href="@{/subjects/new}">+ Новий предмет</a>
+    </div>
+    <table>
+        <tr><th>Назва</th><th>Кредити</th><th>Викладач</th><th>Зараховані студенти</th><th></th></tr>
+        <tr th:each="subj : ${subjects}">
+            <td th:text="${subj.name}"></td>
+            <td th:text="${subj.credits}"></td>
+            <td>
+                <span th:if="${subj.teacher != null}" th:text="${subj.teacher.fullName}"></span>
+                <span class="muted" th:if="${subj.teacher == null}">не призначено</span>
+            </td>
+            <td>
+                <span class="tag" th:each="s : ${subj.students}" th:text="${s.fullName}"></span>
+                <span class="muted" th:if="${subj.students.isEmpty()}">немає</span>
+                <div class="muted" th:text="'Усього: ' + ${subj.students.size()}"></div>
+            </td>
+            <td class="actions">
+                <a class="btn small" th:href="@{/subjects/{id}/edit(id=${subj.id})}">Редагувати</a>
+                <form th:action="@{/subjects/{id}/delete(id=${subj.id})}" method="post">
+                    <button class="btn small red" onclick="return confirm('Видалити предмет?')">Видалити</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>
